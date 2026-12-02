@@ -1,0 +1,19 @@
+{
+  "name": "Сельская доставка",
+  "short_name": "Доставка",
+  "description": "Доставка по селам Чечни",
+  "lang": "ru",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0A0B",
+  "theme_color": "#2457D6",
+  "icons": [
+    { "src": "/api/icon?s=192", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/api/icon?s=512", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/api/icon?s=512&m=1", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

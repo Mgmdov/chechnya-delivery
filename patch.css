@@ -1,0 +1,45 @@
+/* Поверх style.css: без зума, текст и цифры не выходят за края, безопасные зоны, панель установки. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior-y:contain}
+html,body{max-width:100%;overflow-x:hidden}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select,.code,.selectable{-webkit-user-select:text;user-select:text}
+*{min-width:0}
+
+/* перенос длинных слов и цифр */
+.card,.row>*,.muted,.strong,.title,.h2,.sub,.info,.chip,.list button,.pill,.code,.empty,#toast,td,th{overflow-wrap:anywhere;word-break:break-word}
+.row{flex-wrap:wrap}
+.row>.strong,.row>.title,.row>.h2{flex:1 1 auto}
+.title{font-size:clamp(24px,8vw,34px);line-height:1.15}
+.hero .title{font-size:clamp(24px,8vw,32px);line-height:1.15}
+.h2{line-height:1.25}
+.sub,.muted{line-height:1.35}
+
+/* элементы растут по высоте вместо обрезки текста */
+.chip{height:auto;min-height:26px;padding:4px 10px;line-height:1.2;white-space:normal;text-align:left;max-width:100%}
+.chips button{height:auto;min-height:38px;padding:8px 14px;line-height:1.2;max-width:100%;white-space:normal}
+.btn{height:auto;min-height:56px;padding:12px 18px;line-height:1.2;text-align:center;white-space:normal}
+.btn.sm{height:auto;min-height:44px;padding:10px 16px}
+.list button{height:auto;min-height:56px;padding:12px 16px;line-height:1.25}
+.seg button{height:auto;min-height:38px;padding:6px 4px;line-height:1.15;white-space:normal}
+.pill{max-width:100%}
+.pill select{max-width:calc(100vw - 120px);text-overflow:ellipsis}
+select,.field input,.field select,.field textarea{max-width:100%;text-overflow:ellipsis}
+.code{font-size:clamp(18px,7vw,26px);letter-spacing:clamp(1px,.8vw,3px)}
+#toast{max-width:calc(100vw - 32px);text-align:center;line-height:1.3}
+.modal .box{overscroll-behavior:contain;overflow-x:hidden}
+
+/* нижняя панель: все вкладки помещаются */
+.tabs{height:auto;min-height:72px;padding:8px max(4px,env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) + 4px) max(4px,env(safe-area-inset-right));justify-content:stretch}
+.tabs button{flex:1 1 0;width:auto;min-width:0;padding:0 2px;font-size:clamp(9px,2.7vw,11px)}
+.tabs button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* безопасные зоны (вырез камеры, жестовая полоса) */
+.screen{padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.hero{margin-top:calc(-24px - env(safe-area-inset-top));padding-top:calc(24px + env(safe-area-inset-top))}
+
+/* подсказка про установку */
+.pwa-bar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:10px;max-width:456px;margin:0 auto;padding:10px 10px 10px 14px;background:var(--ink);color:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.pwa-bar .pwa-txt{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.3}
+.pwa-bar .pwa-txt b{font-size:15px}
+.pwa-bar .btn{width:auto;flex:none;min-height:40px;padding:8px 14px;font-size:15px}
+.pwa-x{flex:none;width:36px;height:36px;border:0;border-radius:18px;background:rgba(255,255,255,.16);color:#fff;font-size:16px}
